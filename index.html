@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elena Masterskikh — Model</title>
+<meta name="claude:search" content="Model portfolio of Elena Masterskikh. A one-page site with a black and white hero image, a photo gallery that opens full screen, a measurements table and contact buttons. Minimal editorial look on a light background. Also called a model book, comp card or portfolio website.">
+<meta name="description" content="Elena Masterskikh — model portfolio. Height 170 cm / 5'7&quot;. Fashion, beauty, editorial, commercial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111;
+    --muted: #7a7a7a;
+    --line: #e6e3de;
+    --paper: #fbfaf8;
+    --serif: "Cormorant Garamond", Didot, "Bodoni 72", Georgia, serif;
+    --sans: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-weight: 300; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* Header */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 32px;
+    background: rgba(251,250,248,.86); backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent; transition: border-color .3s;
+  }
+  header.scrolled { border-color: var(--line); }
+  .logo { font-family: var(--serif); font-size: 20px; letter-spacing: .22em; text-transform: uppercase; white-space: nowrap; }
+  nav { white-space: nowrap; }
+  nav a { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; margin-left: 28px; color: var(--muted); transition: color .2s; }
+  nav a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero { position: relative; height: 100vh; min-height: 520px; overflow: hidden; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+  .hero-text { position: absolute; left: 6vw; bottom: 12vh; max-width: 46vw; }
+  .hero-text h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(42px, 5.4vw, 92px); line-height: .92; letter-spacing: .02em; text-transform: uppercase; }
+  .hero-text p { margin-top: 22px; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+
+  /* Sections */
+  section { padding: 96px 32px; max-width: 1400px; margin: 0 auto; }
+  .eyebrow { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); margin-bottom: 40px; text-align: center; }
+
+  /* Gallery */
+  .grid { columns: 3; column-gap: 14px; }
+  .grid figure { break-inside: avoid; margin-bottom: 14px; overflow: hidden; cursor: zoom-in; background: #eee; }
+  .grid img { width: 100%; height: auto; transition: transform .7s cubic-bezier(.2,.7,.2,1), opacity .5s; }
+  .grid figure:hover img { transform: scale(1.03); }
+
+  /* Stats */
+  .stats-wrap { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 20px; text-align: center; }
+  .stat .k { font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .stat .v { font-family: var(--serif); font-size: 30px; font-weight: 400; }
+  .stat .s { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 5vw, 64px); margin-bottom: 14px; }
+  .contact p { color: var(--muted); font-size: 14px; margin-bottom: 36px; }
+  .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn { border: 1px solid var(--ink); padding: 15px 30px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; transition: background .25s, color .25s; }
+  .btn:hover, .btn.solid { background: var(--ink); color: var(--paper); }
+  .btn.solid:hover { background: transparent; color: var(--ink); }
+  footer { text-align: center; padding: 36px; font-size: 11px; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+
+  /* Lightbox */
+  .lb { position: fixed; inset: 0; z-index: 50; background: rgba(12,12,12,.96); display: none; align-items: center; justify-content: center; }
+  .lb.open { display: flex; }
+  .lb img { max-width: 92vw; max-height: 90vh; object-fit: contain; }
+  .lb button { position: absolute; background: none; border: 0; color: #fff; font-size: 30px; font-weight: 200; cursor: pointer; padding: 20px; opacity: .7; transition: opacity .2s; }
+  .lb button:hover { opacity: 1; }
+  .lb .x { top: 6px; right: 10px; }
+  .lb .prev { left: 6px; top: 50%; transform: translateY(-50%); }
+  .lb .next { right: 6px; top: 50%; transform: translateY(-50%); }
+  .lb .count { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #999; font-size: 11px; letter-spacing: .2em; }
+
+  @media (max-width: 520px) { nav a:nth-child(2) { display: none; } }
+  @media (max-width: 900px) {
+    .grid { columns: 2; column-gap: 8px; }
+    .grid figure { margin-bottom: 8px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 64px 14px; }
+    header { padding: 14px 16px; }
+    .logo { font-size: 14px; letter-spacing: .14em; }
+    nav a { margin-left: 14px; font-size: 9.5px; letter-spacing: .12em; }
+    .hero { height: auto; min-height: 0; padding-top: 52px; }
+    .hero img { height: 62vh; object-position: 66% 40%; }
+    .hero-text { position: static; max-width: none; padding: 34px 16px 0; text-align: center; }
+    .hero-text p { letter-spacing: .22em; font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <a class="logo" href="#top">Elena Masterskikh</a>
+  <nav>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#stats">Stats</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <img src="images/elena-01.jpg" alt="Elena Masterskikh — black and white editorial">
+  <div class="hero-text">
+    <h1>Elena<br>Masterskikh</h1>
+    <p>Model · Fashion · Beauty · Editorial</p>
+  </div>
+</div>
+
+<section id="portfolio">
+  <div class="eyebrow">Portfolio</div>
+  <div class="grid" id="grid">
+    <figure><img src="images/elena-02.jpg" width="825" height="1346" alt="Beauty portrait by the sea" loading="lazy"></figure>
+    <figure><img src="images/elena-05.jpg" width="1600" height="2000" alt="Red dress, studio" loading="lazy"></figure>
+    <figure><img src="images/elena-07.jpg" width="1333" height="2000" alt="Orange knit, lifestyle" loading="lazy"></figure>
+    <figure><img src="images/elena-06.jpg" width="1814" height="1588" alt="Pool portrait" loading="lazy"></figure>
+    <figure><img src="images/elena-04.jpg" width="1231" height="2000" alt="Leather jacket and lace, studio" loading="lazy"></figure>
+    <figure><img src="images/elena-13.jpg" width="2000" height="2000" alt="Short hair, straw hat" loading="lazy"></figure>
+    <figure><img src="images/elena-11.jpg" width="1080" height="719" alt="Blue couture gown" loading="lazy"></figure>
+    <figure><img src="images/elena-14.jpg" width="1125" height="2000" alt="Beauty close-up" loading="lazy"></figure>
+    <figure><img src="images/elena-09.jpg" width="638" height="960" alt="Tulle couture gown" loading="lazy"></figure>
+    <figure><img src="images/elena-03.jpg" width="1620" height="1080" alt="Autumn editorial, lace gown" loading="lazy"></figure>
+    <figure><img src="images/elena-08.jpg" width="750" height="937" alt="Beauty with fur" loading="lazy"></figure>
+    <figure><img src="images/elena-12.jpg" width="1125" height="2000" alt="Soft beauty, knit" loading="lazy"></figure>
+    <figure><img src="images/elena-10.jpg" width="1080" height="1080" alt="Wild Romantic editorial" loading="lazy"></figure>
+  </div>
+</section>
+
+<div class="stats-wrap">
+  <section id="stats">
+    <div class="eyebrow">Measurements</div>
+    <div class="stats">
+      <div class="stat"><div class="k">Height</div><div class="v">5'7"</div><div class="s">170 cm</div></div>
+      <div class="stat"><div class="k">Bust</div><div class="v">34"</div><div class="s">86 cm</div></div>
+      <div class="stat"><div class="k">Waist</div><div class="v">23"</div><div class="s">58 cm</div></div>
+      <div class="stat"><div class="k">Hips</div><div class="v">35"</div><div class="s">89 cm</div></div>
+      <div class="stat"><div class="k">Dress</div><div class="v">US 0</div><div class="s">XS</div></div>
+      <div class="stat"><div class="k">Shoes</div><div class="v">US 8.5</div><div class="s">EU 39</div></div>
+      <div class="stat"><div class="k">Hair</div><div class="v">Brown</div></div>
+      <div class="stat"><div class="k">Eyes</div><div class="v">Grey</div></div>
+    </div>
+  </section>
+</div>
+
+<section id="contact" class="contact">
+  <div class="eyebrow">Contact</div>
+  <h2>Bookings &amp; collaborations</h2>
+  <p>Freelance · Available worldwide</p>
+  <div class="btns">
+    <!-- TODO: confirm exact email and Instagram handle -->
+    <a class="btn solid" href="mailto:lena_mas@hotmail.fr">lena_mas@hotmail.fr</a>
+    <a class="btn" href="https://instagram.com/curlyhelen" target="_blank" rel="noopener">Instagram @curlyhelen</a>
+  </div>
+</section>
+
+<footer>© <span id="y"></span> Elena Masterskikh</footer>
+
+<div class="lb" id="lb" aria-hidden="true">
+  <button class="x" aria-label="Close">×</button>
+  <button class="prev" aria-label="Previous">‹</button>
+  <img id="lbimg" alt="">
+  <button class="next" aria-label="Next">›</button>
+  <div class="count" id="lbcount"></div>
+</div>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const hdr = document.querySelector('header');
+  addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 20));
+
+  const imgs = [...document.querySelectorAll('#grid img')];
+  const lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), lbcount = document.getElementById('lbcount');
+  let cur = 0;
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbimg.src = imgs[cur].src; lbimg.alt = imgs[cur].alt;
+    lbcount.textContent = (cur + 1) + ' / ' + imgs.length;
+    lb.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+  imgs.forEach((im, i) => im.parentElement.addEventListener('click', () => show(i)));
+  lb.querySelector('.x').onclick = close;
+  lb.querySelector('.prev').onclick = e => { e.stopPropagation(); show(cur - 1); };
+  lb.querySelector('.next').onclick = e => { e.stopPropagation(); show(cur + 1); };
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+  let sx = 0;
+  lb.addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive: true});
+  lb.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); });
+</script>
+</body>
+</html>
